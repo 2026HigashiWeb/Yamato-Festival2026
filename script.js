@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'c35', category: 'class', name: { ja: '3年5組', en: 'Class 3-5' }, content: { ja: 'M.K.M. ~ソースの香りに誘われて~', en: 'M.K.M. ~Lured by The Aroma of The Sauce.~' }, description: { ja: 'U.F.O.に宣戦布告。M.K.M.始動。M=Mi、K=Ka、M=Mi。三上先生公認(たぶん)。', en: 'A challenge to the U.F.O.. M.K.M. is go. Approved by Mr. Mikami (probably).' }, location: { ja: '1-5教室', en: 'Room 1-5' } },
             { id: 'c36', category: 'class', name: { ja: '3年6組', en: 'Class 3-6' }, content: { ja: '廃校、開講。', en: 'Closed School, Open Class.' }, description: { ja: '山東の廃校が決まり、思い出作りにやってきた卒業生。見捨てられた山東には、怨念が降り積もっていた。真っ暗闇の廃校の中、何も起こらないはずもなく⋯', en: 'Yamato High School is set to close, and former students return to make one last set of memories. But the abandoned school is filled with lingering resentment. In the dark halls, there’s no way nothing could happen…' }, location: { ja: '第1多目的室', en: 'Multipurpose room 1' } },
         ],
-        clubs: [ //ここに探求班と部活動 去年は探求版による展示がなかったから上から4段目がコメントになってます あと一番下の外部もコメントにしています
+        clubs: [ //ここに探求班と部活動 2026年は探求版による展示がなかったから上から4段目がコメントになってます あと一番下の外部もコメントにしています
             { id: 'literary', category: 'club', name: { ja: '文芸部', en: 'Literature Club' }, content: { ja: '部誌販売~あなたの一句~', en: 'Club Magazine for Sale ~Your Poem~' }, description: { ja: '文芸部は昨年度と一昨年度の部誌を販売し、来てくださった皆様に無料であなただけの俳句をお詠みします。', en: 'Our Club will be selling our magazines from the past two years, and we’ll also write a haiku just for you—free of charge!' }, location: { ja: '中央廊下・部室', en: 'Central Hallway / Club Room' } },
             { id: 'jrc', category: 'club', name: { ja: 'JRC部', en: 'JRC Club' }, content: { ja: 'LEMONADONATION', en: 'JRC LEMONADE Sale' }, description: { ja: '小児がん支援にむけてレモネードを販売します!アツい山東祭にぴったりな一本!ぜひご購入ください', en: 'We’re selling lemonade to support pediatric cancer patients. The perfect refreshing drink for a hot Yamato Festival—come grab a bottle!' }, location: { ja: '保健室前廊下', en: 'Hallway in front of Nurse\'s Office' } },
             { id: 'home_economics', category: 'club', name: { ja: '家庭科部', en: 'Home Economics Club' }, content: { ja: '恋するeastクッキー', en: 'East Cookie in Love' }, description: { ja: '家庭科部です。プレーン、チョコチップ、ココア、抹茶の4種のクッキーを販売しています。部員一同お待ちしています。', en: 'We’re selling four kinds of cookies: plain, chocolate chip, cocoa, and matcha. We’ll be waiting for you!' }, location: { ja: '保健室前廊下', en: 'Central Hallway' } },
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.updateCrowdStatusUI();
     }
 
-    function updateMapImages() { //画像用意してください 一応今年はpngファイルでしました ※2025年は.svcでした
+    function updateMapImages() { //画像用意してください 一応2026年はpngファイルでしました ※2025年は.svcでした
         const suffix = '.png';
         document.getElementById('map-1f').src = '山東祭校内マップ1F' + suffix;
         document.getElementById('map-2f').src = '山東祭校内マップ2F' + suffix;
