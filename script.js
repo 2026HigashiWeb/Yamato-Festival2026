@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     // --- データ定義 ---
-    const boothData = { //location不明確認せよ 確認できたChat
-        classes: [
+    const boothData = {
+        classes: [//ここにその年のクラス企画名とその説明を日本語と英語で 英語はAI使って和訳してもいいし、センスに自信があるなら自分自身でやったっていい
             { id: 'c21', category: 'class', name: { ja: '2年1組', en: 'Class 2-1' }, content: { ja: 'Mamoru Fantasy', en: 'Mamoru Fantasy' }, description: { ja: 'えっ、無料でたくさんゲームができる!?某ゲームセンターで悔しい結果だった人!今すぐここで挽回しないと!', en: 'Wait, you can play tons of games for free!? If you had a rough time at that arcade, now’s your chance to make up for it!' }, location: { ja: '2-1教室', en: 'Room 2-1' } },
             { id: 'c22', category: 'class', name: { ja: '2年2組', en: 'Class 2-2' }, content: { ja: '赤いきつねと愉快な仲間たち', en: 'Red Fox and its fun little crew' }, description: { ja: '私たちのクラスでは脱出ゲームを実施します!ミニゲームをクリアし、ラスボスの赤いきつねを倒して脱出を目指しましょう!', en: 'Our class is hosting an escape game! Clear the mini-games, defeat the final boss, Red Fox, and make your escape!' }, location: { ja: '2-2教室', en: 'Room 2-2' } },
             { id: 'c23', category: 'class', name: { ja: '2年3組', en: 'Class 2-3' }, content: { ja: '23RAMBLE!! ~COSPLAY casino~', en: '23RAMBLE!! ~COSPLAY casino~' }, description: { ja: "多種多様なコスプレでSCRAMBLE、誰がディーラーになるかは運次第。今宵は2-3でLET'S casino!", en: "Come to SCRAMBLE dressed in all kinds of fun cosplay! Who’ll be the dealer? It’s all up to luck. Tonight, 2-3 is the place to be—LET’S casino!" }, location: { ja: '2-3教室', en: 'Room 2-3' } },
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'c35', category: 'class', name: { ja: '3年5組', en: 'Class 3-5' }, content: { ja: 'M.K.M. ~ソースの香りに誘われて~', en: 'M.K.M. ~Lured by The Aroma of The Sauce.~' }, description: { ja: 'U.F.O.に宣戦布告。M.K.M.始動。M=Mi、K=Ka、M=Mi。三上先生公認(たぶん)。', en: 'A challenge to the U.F.O.. M.K.M. is go. Approved by Mr. Mikami (probably).' }, location: { ja: '1-5教室', en: 'Room 1-5' } },
             { id: 'c36', category: 'class', name: { ja: '3年6組', en: 'Class 3-6' }, content: { ja: '廃校、開講。', en: 'Closed School, Open Class.' }, description: { ja: '山東の廃校が決まり、思い出作りにやってきた卒業生。見捨てられた山東には、怨念が降り積もっていた。真っ暗闇の廃校の中、何も起こらないはずもなく⋯', en: 'Yamato High School is set to close, and former students return to make one last set of memories. But the abandoned school is filled with lingering resentment. In the dark halls, there’s no way nothing could happen…' }, location: { ja: '第1多目的室', en: 'Multipurpose room 1' } },
         ],
-        clubs: [
+        clubs: [ //ここに探求班と部活動 去年は探求版による展示がなかったから上から4段目がコメントになってます あと一番下の外部もコメントにしています
             { id: 'literary', category: 'club', name: { ja: '文芸部', en: 'Literature Club' }, content: { ja: '部誌販売~あなたの一句~', en: 'Club Magazine for Sale ~Your Poem~' }, description: { ja: '文芸部は昨年度と一昨年度の部誌を販売し、来てくださった皆様に無料であなただけの俳句をお詠みします。', en: 'Our Club will be selling our magazines from the past two years, and we’ll also write a haiku just for you—free of charge!' }, location: { ja: '中央廊下・部室', en: 'Central Hallway / Club Room' } },
             { id: 'jrc', category: 'club', name: { ja: 'JRC部', en: 'JRC Club' }, content: { ja: 'LEMONADONATION', en: 'JRC LEMONADE Sale' }, description: { ja: '小児がん支援にむけてレモネードを販売します!アツい山東祭にぴったりな一本!ぜひご購入ください', en: 'We’re selling lemonade to support pediatric cancer patients. The perfect refreshing drink for a hot Yamato Festival—come grab a bottle!' }, location: { ja: '保健室前廊下', en: 'Hallway in front of Nurse\'s Office' } },
             { id: 'home_economics', category: 'club', name: { ja: '家庭科部', en: 'Home Economics Club' }, content: { ja: '恋するeastクッキー', en: 'East Cookie in Love' }, description: { ja: '家庭科部です。プレーン、チョコチップ、ココア、抹茶の4種のクッキーを販売しています。部員一同お待ちしています。', en: 'We’re selling four kinds of cookies: plain, chocolate chip, cocoa, and matcha. We’ll be waiting for you!' }, location: { ja: '保健室前廊下', en: 'Central Hallway' } },
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
         ]
     };
 
-    const translations = {
+    const translations = { //タイトルとか日程とかの翻訳 heroSubtitleが「あ」になってるけどなんか表示されんかった
         ja: {
             heroTitle: "山東祭2026<br>東東拍子", heroSubtitle: "あ", infoTitle: "Information", infoDateTitle: "日程", infoDate1: "8月29日 (土)", infoDate2: "8月30日 (日)", infoTimeTitle: "一般公開 時間", infoTime1: "8/29 (土) 10:30 〜 15:00", infoTime2: "8/30 (日) 10:00 〜 14:30", crowdTitle: "リアルタイム混雑状況", crowdLoading: "混雑状況を読み込んでいます...", status_0: "空いています", status_1: "やや混雑", status_2: "大変混雑", scheduleTitle: "Schedule", scheduleDay1Title: "8/29 (Sat)", scheduleDay2Title: "8/30 (Sun)", scheduleDate1: "8月29日(土)", scheduleDate2: "8月30日(日)", scheduleVenueGym: "体育館", scheduleVenueHall: "講堂", eventD1G1: "オープニング", eventD1G2: "H-1 Aブロック", eventD1G3: "H-1 Bブロック", eventD1G4: "一年生ダンス", eventD1G5: "書道パフォーマンス", eventD1G6: "歌うま Aブロック", eventD1G7: "歌うま Bブロック", eventD1G8: "H-1 Cブロック", eventD1G9: "歌うま Cブロック", eventD1A1: "スマブラ大会", eventD1A2: "バンド", eventD2G1: "H-1 Dブロック", eventD2G2: "歌うま Dブロック", eventD2G3: "一年生ダンス", eventD2G4: "歌うま準決勝", eventD2G5: "H-1 決勝", eventD2G6: "融資ダンス", eventD2G7: "チアパフォーマンス" , eventD2G8: "エンディング", eventD2A1: "放送部企画", eventD2A2: "バンド", boothsTitle: "Booths & Exhibits", filterAll: "すべて", filterClass: "クラス", filterClub: "部活・委員会", mapTitle: "School Map", mapTab1F: "1F", mapTab2F: "2F", mapTab3F: "3F", mapTabGym: "体育館", mapDesc: "マップをクリックまたはタップで拡大表示します。", accessTitle: "Access", accessSchoolName: "山形県立山形東高等学校", accessAddressTitle: "住所:", accessAddress: "〒990-0044 山形県山形市緑町1-5-59", accessPhoneTitle: "電話:", accessGmapTitle: "地図で場所を確認", accessGmapButton: "Googleマップで開く", instagramButton: "山東祭 公式Instagramへ", footerText: "© 2025 山形東高校 山東祭実行委員会", boothLocation: "場所:", boothContent: "内容:", researchPostersButton: "本校2年生の探究ポスターはこちら",
         },
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- 機能別関数 ---
 
-    function translateAllStaticText(lang) {
+    function translateAllStaticText(lang) { //いじる必要なし
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-lang-key]').forEach(el => {
             const key = el.dataset.langKey;
@@ -68,14 +68,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function updateLangSwitcherUI(lang) {
+    function updateLangSwitcherUI(lang) { //いじる必要なし
         const langSwitcherText = document.getElementById('lang-switcher-text');
         if (langSwitcherText) {
             langSwitcherText.textContent = lang === 'ja' ? 'English' : '日本語';
         }
     }
 
-    function setLanguage(lang) {
+    function setLanguage(lang) { //いじる必要なし
         if (!['ja', 'en'].includes(lang) || currentLang === lang) return;
         currentLang = lang;
         localStorage.setItem('preferredLanguage', lang);
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.updateCrowdStatusUI();
     }
 
-    function updateMapImages() {
+    function updateMapImages() { //画像用意してください 一応今年はpngファイルでしました ※2025年は.svcでした
         const suffix = '.png';
         document.getElementById('map-1f').src = '山東祭校内マップ1F' + suffix;
         document.getElementById('map-2f').src = '山東祭校内マップ2F' + suffix;
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('map-gym').src = '山東祭校内マップ体育館' + suffix;
     }
 
-    let lastReceivedStatuses = {};
+    let lastReceivedStatuses = {}; //基本いじる必要なし
     window.updateCrowdStatusUI = function(statuses) {
         if (statuses) lastReceivedStatuses = statuses;
         const grid = document.getElementById('crowd-status-grid');
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function createAndDisplayBooths() {
+    function createAndDisplayBooths() { //基本いじる必要なし
         const boothGrid = document.getElementById('booth-grid');
         if (!boothGrid) return;
         boothGrid.innerHTML = '';
@@ -146,7 +146,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     let firebaseInitialized = false;
-    function initializeFirebase() {
+    function initializeFirebase() { 
+        /*
+        Firebaseで構築したプロジェクトのコンフィグに変更する 
+        1.プロジェクトを選択 2.Settings→Generalを開く 3.Your appsのところにSDK setup and configurationがあるからそれのconfigをコピー 4.const firebase={...ってところに貼り替える
+        */
         if (firebaseInitialized) return;
         firebaseInitialized = true;
 
@@ -270,40 +274,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.onclick = (event) => { if (event.target == modal) modal.style.display = "none"; };
     }
 
-    function setupStarrySky() {
-        const canvas = document.getElementById('starry-sky');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let stars = [];
-        const resizeCanvas = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-        class Star {
-            constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.r = Math.random() * 1.5; this.a = 0.5 + Math.random() * 0.5; this.ac = Math.random() * 0.02 - 0.01; }
-            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255, ${this.a})`; ctx.fill(); }
-            update() { this.a += this.ac; if (this.a > 1 || this.a < 0) this.ac *= -1; this.draw(); }
-        }
-        for (let i = 0; i < 200; i++) stars.push(new Star());
-        const animate = () => { requestAnimationFrame(animate); ctx.clearRect(0, 0, canvas.width, canvas.height); stars.forEach(s => s.update()); };
-        animate();
-        const footer = document.querySelector('footer');
-        if (!footer) return;
-        const footerStars = footer.querySelector('.footer-stars');
-        for (let i = 0; i < 50; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            const size = `${Math.random() * 2 + 1}px`;
-            star.style.width = size;
-            star.style.height = size;
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.top = `${Math.random() * 100}%`;
-            star.style.animationDelay = `${Math.random() * 5}s`;
-            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
-            footerStars.appendChild(star);
-        }
-    }
-
-    // --- アプリケーションの初期化 ---
+    // --- アプリケーションの初期化 --- 変更点なし
     setupEventListeners();
     translateAllStaticText(currentLang);
     updateMapImages();
