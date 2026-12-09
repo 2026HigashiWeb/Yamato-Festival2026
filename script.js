@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'c35', category: 'class', name: { ja: '3年5組', en: 'Class 3-5' }, content: { ja: 'M.K.M. ~ソースの香りに誘われて~', en: 'M.K.M. ~Lured by The Aroma of The Sauce.~' }, description: { ja: 'U.F.O.に宣戦布告。M.K.M.始動。M=Mi、K=Ka、M=Mi。三上先生公認(たぶん)。', en: 'A challenge to the U.F.O.. M.K.M. is go. Approved by Mr. Mikami (probably).' }, location: { ja: '1-5教室', en: 'Room 1-5' } },
             { id: 'c36', category: 'class', name: { ja: '3年6組', en: 'Class 3-6' }, content: { ja: '廃校、開講。', en: 'Closed School, Open Class.' }, description: { ja: '山東の廃校が決まり、思い出作りにやってきた卒業生。見捨てられた山東には、怨念が降り積もっていた。真っ暗闇の廃校の中、何も起こらないはずもなく⋯', en: 'Yamato High School is set to close, and former students return to make one last set of memories. But the abandoned school is filled with lingering resentment. In the dark halls, there’s no way nothing could happen…' }, location: { ja: '第1多目的室', en: 'Multipurpose room 1' } },
         ],
-        clubs: [ //ここに探求班と部活動 2026年は探求版による展示がなかったから上から4段目がコメントになってます あと一番下の外部もコメントにしています
+        clubs: [ //ここに探求班と部活動 去年は探求版による展示がなかったから上から4段目がコメントになってます あと一番下の外部もコメントにしています
             { id: 'literary', category: 'club', name: { ja: '文芸部', en: 'Literature Club' }, content: { ja: '部誌販売~あなたの一句~', en: 'Club Magazine for Sale ~Your Poem~' }, description: { ja: '文芸部は昨年度と一昨年度の部誌を販売し、来てくださった皆様に無料であなただけの俳句をお詠みします。', en: 'Our Club will be selling our magazines from the past two years, and we’ll also write a haiku just for you—free of charge!' }, location: { ja: '中央廊下・部室', en: 'Central Hallway / Club Room' } },
             { id: 'jrc', category: 'club', name: { ja: 'JRC部', en: 'JRC Club' }, content: { ja: 'LEMONADONATION', en: 'JRC LEMONADE Sale' }, description: { ja: '小児がん支援にむけてレモネードを販売します!アツい山東祭にぴったりな一本!ぜひご購入ください', en: 'We’re selling lemonade to support pediatric cancer patients. The perfect refreshing drink for a hot Yamato Festival—come grab a bottle!' }, location: { ja: '保健室前廊下', en: 'Hallway in front of Nurse\'s Office' } },
             { id: 'home_economics', category: 'club', name: { ja: '家庭科部', en: 'Home Economics Club' }, content: { ja: '恋するeastクッキー', en: 'East Cookie in Love' }, description: { ja: '家庭科部です。プレーン、チョコチップ、ココア、抹茶の4種のクッキーを販売しています。部員一同お待ちしています。', en: 'We’re selling four kinds of cookies: plain, chocolate chip, cocoa, and matcha. We’ll be waiting for you!' }, location: { ja: '保健室前廊下', en: 'Central Hallway' } },
@@ -45,12 +45,52 @@ document.addEventListener('DOMContentLoaded', function() {
         ]
     };
 
-    const translations = { //タイトルとか日程とかの翻訳 heroSubtitleが「あ」になってるけどなんか表示されんかった
+    const translations = { 
+        /*
+        タイトルとか日程とかの翻訳 heroSubtitleが「あ」になってるけどなんか表示されんかった 基本その年に合わせて全部変更
+
+        新しくイベントを追加する場合
+        まず、「eventD1G1」はDay1のGymnasium(体育館)の1番目のイベントと言う意味 「eventD2A2」はDay2のAuditorion(講堂)の2番目のイベントという意味
+        1.対応するイベント合わせてjaとenの両方にeventDn(G or A)m(n,mは自然数)と追加してイベント名を他のやつと同じように書く
+        2.htmlファイルの方でCtrl+Fで次の言葉を検索 :「N日目体育館イベント」か「N日目講堂イベント」(Nは半角数字)
+        3.divタグ(<div class="schedule-item">から</div></div>のところまで一行分)をコピーする
+        4.コピーしたやつを貼り付け、data-lang-keyの値を1で設定した形とおなじになるように変更する
+        5.時刻とイベント名を適切なものにする
+
+        例.2日目講堂に3つ目のイベント、14:05~14:30、H-1グランプリ準決勝を追加する場合
+        jaの「eventD2A2: "バンド"」と「boothsTitle: "Booths & Exhibits"」の間に eventD2A3: "H-1グランプリ準決勝"
+        enの「eventD2A2: "Band Performance"」と「boothsTitle: "Booths & Exhibits"」の間に eventD2A4:"H-1 Grand Prix Semifinal"と追加する
+        htmlファイルに移り、2日目講堂イベントで検索をかけ、「<div class="schedule-item"><time>11:35~14:00</time><div data-lang-key="eventD2A2">バンド</div></div>」をコピペする
+        data-lang-keyをeventD2A3に変更し、バンドをH-1グランプリ準決勝に、11:35~14:00を14:05~14:30に変更する
+
+        完成品
+        .js側
         ja: {
-            heroTitle: "山東祭2026<br>東東拍子", heroSubtitle: "あ", infoTitle: "Information", infoDateTitle: "日程", infoDate1: "8月29日 (土)", infoDate2: "8月30日 (日)", infoTimeTitle: "一般公開 時間", infoTime1: "8/29 (土) 10:30 〜 15:00", infoTime2: "8/30 (日) 10:00 〜 14:30", crowdTitle: "リアルタイム混雑状況", crowdLoading: "混雑状況を読み込んでいます...", status_0: "空いています", status_1: "やや混雑", status_2: "大変混雑", scheduleTitle: "Schedule", scheduleDay1Title: "8/29 (Sat)", scheduleDay2Title: "8/30 (Sun)", scheduleDate1: "8月29日(土)", scheduleDate2: "8月30日(日)", scheduleVenueGym: "体育館", scheduleVenueHall: "講堂", eventD1G1: "オープニング", eventD1G2: "H-1 Aブロック", eventD1G3: "H-1 Bブロック", eventD1G4: "一年生ダンス", eventD1G5: "書道パフォーマンス", eventD1G6: "歌うま Aブロック", eventD1G7: "歌うま Bブロック", eventD1G8: "H-1 Cブロック", eventD1G9: "歌うま Cブロック", eventD1A1: "スマブラ大会", eventD1A2: "バンド", eventD2G1: "H-1 Dブロック", eventD2G2: "歌うま Dブロック", eventD2G3: "一年生ダンス", eventD2G4: "歌うま準決勝", eventD2G5: "H-1 決勝", eventD2G6: "融資ダンス", eventD2G7: "チアパフォーマンス" , eventD2G8: "エンディング", eventD2A1: "放送部企画", eventD2A2: "バンド", boothsTitle: "Booths & Exhibits", filterAll: "すべて", filterClass: "クラス", filterClub: "部活・委員会", mapTitle: "School Map", mapTab1F: "1F", mapTab2F: "2F", mapTab3F: "3F", mapTabGym: "体育館", mapDesc: "マップをクリックまたはタップで拡大表示します。", accessTitle: "Access", accessSchoolName: "山形県立山形東高等学校", accessAddressTitle: "住所:", accessAddress: "〒990-0044 山形県山形市緑町1-5-59", accessPhoneTitle: "電話:", accessGmapTitle: "地図で場所を確認", accessGmapButton: "Googleマップで開く", instagramButton: "山東祭 公式Instagramへ", footerText: "© 2025 山形東高校 山東祭実行委員会", boothLocation: "場所:", boothContent: "内容:", researchPostersButton: "本校2年生の探究ポスターはこちら",
+            heroTitle: "山東祭2026<br>東東拍子", heroSubtitle: "あ", infoTitle: "Information", (省略), eventD2A1: "放送部企画", eventD2A2: "バンド", event D2A3: "H-1グランプリ準決勝", boothsTitle: "Booths & Exhibits", filterAll: "すべて", (省略)
         },
         en: {
-            heroTitle: "YAMATO Fes 2026<br>Tonton Byoushi", heroSubtitle: "Everything's Going smoothly", infoTitle: "Information", infoDateTitle: "Date", infoDate1: "August 29 (Sat)", infoDate2: "August 30 (Sun)", infoTimeTitle: "Public Hours", infoTime1: "Aug 29 (Sat) 10:30 - 15:00", infoTime2: "Aug 30 (Sun) 10:00 - 14:00", crowdTitle: "Real-time Crowd Status", crowdLoading: "Loading crowd status...", status_0: "Available", status_1: "A bit crowded", status_2: "Very crowded", scheduleTitle: "Schedule", scheduleDay1Title: "Aug 29 (Sat)", scheduleDay2Title: "Aug 30 (Sun)", scheduleDate1: "Aug 29 (Sat)", scheduleDate2: "Aug 30 (Sun)", scheduleVenueGym: "Gymnasium", scheduleVenueHall: "Auditorium", eventD1G1: "Opening", eventD1G2: "H-1 Grand Prix Block-A", eventD1G3: "H-1 Grand Prix Block-B", eventD1G4: "1st Year Dance Performance", eventD1G5: "Caligraphy Performance", eventD1G6: "Singing Contest Block-A", eventD1G7: "Singing Contenst Block-B", eventD1G8: "H-1 Grand Prix Block-C", eventD1G9: "Singing Contest Block-C", eventD1A1: "Smash Bros. tournament", eventD1A2: "Band performance",eventD2G1: "H-1 Grand Prix Block-D", eventD2G2: "Singing Contest Block-D", eventD2G3: "1st Year Dance Performance", eventD2G4: "Singing Contest Semifinal", eventD2G5: "H-1 Grand Prix Final", eventD2G6: "Volunteer Dance", eventD2G7: "Cheer Performance", eventD2G8: "Ending", eventD2A1: "Broad Casting Club Project", eventD2A2: "Band Performance", eventD2A3: "Band Performances", boothsTitle: "Booths & Exhibits", filterAll: "All", filterClass: "Class", filterClub: "Clubs & Committees", mapTitle: "School Map", mapTab1F: "1F", mapTab2F: "2F", mapTab3F: "3F", mapTabGym: "Gymnasium", mapDesc: "Click or tap the map to enlarge.", accessTitle: "Access", accessSchoolName: "Yamagata Higashi High School", accessAddressTitle: "Address:", accessAddress: "1-5-59 Midori-cho, Yamagata-shi, Yamagata 990-0044", accessPhoneTitle: "Phone:", accessGmapTitle: "Check the location on the map", accessGmapButton: "Open in Google Maps", instagramButton: "Official Instagram", footerText: "© 2025 Yamagata Higashi High School Festival Committee", boothLocation: "Location:", boothContent: "Content:", researchPostersButton: "View 2nd Year Student Research Posters",
+            heroTitle: "YAMATO Fes 2026<br>Tonton Byoushi", heroSubtitle: "Everything's Going smoothly", infoTitle: "Information", (省略) , eventD2A1: "Broad Casting Club Project", eventD2A2: "Band Performance", eventD2A3: "H-1 Grand Prix Semifinal", boothsTitle: "Booths & Exhibits", filterAll: "All", (省略)
+        }
+        
+        .html側
+        (省略)
+        <div class="schedule-card">
+            <h4 class="font-playfair venue-title" data-lang-key="scheduleVenueHall">講堂</h4>
+                <div class="schedule-list"> 
+                    <div class="schedule-item"><time>10:05~10:25</time><div data-lang-key="eventD2A1">放送部企画</div></div>
+                    <div class="schedule-item"><time>11:35~14:00</time><div data-lang-key="eventD2A2">バンド</div></div>
+                    <div class="schedule-item"><time>14:05~14:30</time><div data-lang-key="eventD2A3">H-1グランプリ準決勝</div></div>
+                    //2日目講堂イベント
+                </div>
+        </div>
+        (省略)
+        */
+
+        ja: {
+            heroTitle: "山東祭2026<br>東東拍子", heroSubtitle: "あ", infoTitle: "Information", infoDateTitle: "日程", infoDate1: "8月29日 (土)", infoDate2: "8月30日 (日)", infoTimeTitle: "一般公開 時間", infoTime1: "8/29 (土) 10:30 〜 15:00", infoTime2: "8/30 (日) 10:00 〜 14:30", crowdTitle: "リアルタイム混雑状況", crowdLoading: "混雑状況を読み込んでいます...", status_0: "空いています", status_1: "やや混雑", status_2: "大変混雑", scheduleTitle: "Schedule", scheduleDay1Title: "8/29 (Sat)", scheduleDay2Title: "8/30 (Sun)", scheduleDate1: "8月29日(土)", scheduleDate2: "8月30日(日)", scheduleVenueGym: "体育館", scheduleVenueHall: "講堂", eventD1G1: "オープニング", eventD1G2: "H-1 Aブロック", eventD1G3: "H-1 Bブロック", eventD1G4: "一年生ダンス", eventD1G5: "書道パフォーマンス", eventD1G6: "歌うま Aブロック", eventD1G7: "歌うま Bブロック", eventD1G8: "H-1 Cブロック", eventD1G9: "歌うま Cブロック", eventD1A1: "スマブラ大会", eventD1A2: "バンド", eventD2G1: "H-1 Dブロック", eventD2G2: "歌うま Dブロック", eventD2G3: "一年生ダンス", eventD2G4: "歌うま準決勝", eventD2G5: "H-1 決勝", eventD2G6: "有志ダンス", eventD2G7: "チアパフォーマンス" , eventD2G8: "エンディング", eventD2A1: "放送部企画", eventD2A2: "バンド", boothsTitle: "Booths & Exhibits", filterAll: "すべて", filterClass: "クラス", filterClub: "部活・委員会", mapTitle: "School Map", mapTab1F: "1F", mapTab2F: "2F", mapTab3F: "3F", mapTabGym: "体育館", mapDesc: "マップをクリックまたはタップで拡大表示します。", accessTitle: "Access", accessSchoolName: "山形県立山形東高等学校", accessAddressTitle: "住所:", accessAddress: "〒990-0044 山形県山形市緑町1-5-59", accessPhoneTitle: "電話:", accessGmapTitle: "地図で場所を確認", accessGmapButton: "Googleマップで開く", instagramButton: "山東祭 公式Instagramへ", footerText: "© 2025 山形東高校 山東祭実行委員会", boothLocation: "場所:", boothContent: "内容:", researchPostersButton: "本校2年生の探究ポスターはこちら",
+        },
+        en: {
+            heroTitle: "YAMATO Fes 2026<br>Tonton Byoushi", heroSubtitle: "Everything's Going smoothly", infoTitle: "Information", infoDateTitle: "Date", infoDate1: "August 29 (Sat)", infoDate2: "August 30 (Sun)", infoTimeTitle: "Public Hours", infoTime1: "Aug 29 (Sat) 10:30 - 15:00", infoTime2: "Aug 30 (Sun) 10:00 - 14:00", crowdTitle: "Real-time Crowd Status", crowdLoading: "Loading crowd status...", status_0: "Available", status_1: "A bit crowded", status_2: "Very crowded", scheduleTitle: "Schedule", scheduleDay1Title: "Aug 29 (Sat)", scheduleDay2Title: "Aug 30 (Sun)", scheduleDate1: "Aug 29 (Sat)", scheduleDate2: "Aug 30 (Sun)", scheduleVenueGym: "Gymnasium", scheduleVenueHall: "Auditorium", eventD1G1: "Opening", eventD1G2: "H-1 Grand Prix Block-A", eventD1G3: "H-1 Grand Prix Block-B", eventD1G4: "1st Year Dance Performance", eventD1G5: "Caligraphy Performance", eventD1G6: "Singing Contest Block-A", eventD1G7: "Singing Contenst Block-B", eventD1G8: "H-1 Grand Prix Block-C", eventD1G9: "Singing Contest Block-C", eventD1A1: "Smash Bros. tournament", eventD1A2: "Band performance",eventD2G1: "H-1 Grand Prix Block-D", eventD2G2: "Singing Contest Block-D", eventD2G3: "1st Year Dance Performance", eventD2G4: "Singing Contest Semifinal", eventD2G5: "H-1 Grand Prix Final", eventD2G6: "Volunteer Dance", eventD2G7: "Cheer Performance", eventD2G8: "Ending", eventD2A1: "Broad Casting Club Project", eventD2A2: "Band Performance", boothsTitle: "Booths & Exhibits", filterAll: "All", filterClass: "Class", filterClub: "Clubs & Committees", mapTitle: "School Map", mapTab1F: "1F", mapTab2F: "2F", mapTab3F: "3F", mapTabGym: "Gymnasium", mapDesc: "Click or tap the map to enlarge.", accessTitle: "Access", accessSchoolName: "Yamagata Higashi High School", accessAddressTitle: "Address:", accessAddress: "1-5-59 Midori-cho, Yamagata-shi, Yamagata 990-0044", accessPhoneTitle: "Phone:", accessGmapTitle: "Check the location on the map", accessGmapButton: "Open in Google Maps", instagramButton: "Official Instagram", footerText: "© 2025 Yamagata Higashi High School Festival Committee", boothLocation: "Location:", boothContent: "Content:", researchPostersButton: "View 2nd Year Student Research Posters",
         }
     };
 
