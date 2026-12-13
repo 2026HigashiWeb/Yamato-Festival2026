@@ -2,12 +2,12 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--titleタグの内容を変更してください またmetaタグの内容も年に合わせて変更してください-->
     <title>山東祭2026｜東東拍子</title>
     
-    <meta name="description" content="山東祭2026の公式ウェブサイトへようこそ！開催日時、イベントスケジュール、模擬店や展示の情報をリアルタイムで更新中。宇宙をテーマにした今年の文化祭をお見逃しなく！">
+    <meta name="description" content="山東祭2026の公式ウェブサイトへようこそ！開催日時、イベントスケジュール、模擬店や展示の情報をリアルタイムで更新中。東東拍子をテーマにした今年の文化祭をお見逃しなく！">
     
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="favicon.png"> <!--favicon.pngはアイコンの画像です 美術部の人とかTシャツ担当の人とかに描いてもらってください-->
     
     <!-- Google Fonts (Async Loading) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
 <body>
 
     <canvas id="starry-sky"></canvas>
-    <div id="preloader"><div class="loader-text font-playfair">東東拍子</div></div>
+    <div id="preloader"><div class="loader-text font-playfair">東東拍子</div></div> <!--ここ変更してください-->
     
     <div id="lang-switcher-container">
         <button id="lang-switcher-btn">
@@ -31,7 +31,7 @@
         </button>
     </div>
 
-    <img src="Raijin.png" id="Raijin"> <img src="Fujin.png" id="Fujin">
+    <img src="Raijin.png" id="Raijin"> <img src="Fujin.png" id="Fujin"> <!--2026年は画面サイズに合わせて雷神と風神の画像を出したのでそのimgタグです いらんかったら消すかコメントにして-->
 
     <div id="mapModal" class="modal">
         <span class="modal-close" id="closeModal">&times;</span>
@@ -46,7 +46,7 @@
     </header>
 
     <main>
-        <section id="info" class="fade-in-section">
+        <section id="info" class="fade-in-section"> <!--日程に合わせて変更-->
             <h2 class="font-playfair section-title" data-lang-key="infoTitle">Information</h2>
             <div class="grid md-grid-cols-2">
                 <div class="info-card floating-card" style="background-image: url('https://global.canon/ja/tsuzuri/works/fujinraijinzu-sotatsu/img/tsuzuri-fujinraijinzu-sotatsu-saseki.jpg');">
@@ -85,6 +85,7 @@
                                     <div class="schedule-item"><time>13:05~13:35</time><div data-lang-key="eventD1G7">歌うま Bブロック</div></div>
                                     <div class="schedule-item"><time>13:35~14:00</time><div data-lang-key="eventD1G8">H1 Cブロック</div></div>
                                     <div class="schedule-item"><time>14:00~14:30</time><div data-lang-key="eventD1G9">歌うま Cブロック</div></div>
+                                    <!--1日目体育館イベント-->
                                 </div>
                             </div>
                             <div class="schedule-card">
@@ -92,6 +93,7 @@
                                 <div class="schedule-list">
                                     <div class="schedule-item"><time>10:30~11:30</time><div data-lang-key="eventD1A1">スマブラ大会</div></div>
                                     <div class="schedule-item"><time>12:00~14:30</time><div data-lang-key="eventD1A2">バンド</div></div>
+                                    <!--1日目講堂イベント-->
                                 </div>
                             </div>
                         </div>
@@ -101,7 +103,7 @@
                         <div class="grid md-grid-cols-2">
                             <div class="schedule-card">
                                 <h4 class="font-playfair venue-title" data-lang-key="scheduleVenueGym">体育館</h4>
-                                <div class="schedule-list">
+                                <div class="schedule-list"> 
                                     <div class="schedule-item"><time>10:10~10:35</time><div data-lang-key="eventD2G1">H-1 Dブロック</div></div>
                                     <div class="schedule-item"><time>10:35~11:05</time><div data-lang-key="eventD2G2">歌うま Dブロック</div></div>
                                     <div class="schedule-item"><time>11:05~11:50</time><div data-lang-key="eventD2G3">一年生ダンス</div></div>
@@ -110,13 +112,15 @@
                                     <div class="schedule-item"><time>12:45~13:00</time><div data-lang-key="eventD2G6">有志ダンス</div></div>
                                     <div class="schedule-item"><time>13:00~13:35</time><div data-lang-key="eventD2G7">チアパフォーマンス</div></div>
                                     <div class="schedule-item"><time>13:35~13:40</time><div data-lang-key="eventD2G8">エンディング</div></div>
+                                    <!--2日目体育館イベント-->
                                 </div>
                             </div>
                             <div class="schedule-card">
                                 <h4 class="font-playfair venue-title" data-lang-key="scheduleVenueHall">講堂</h4>
-                                <div class="schedule-list">
+                                <div class="schedule-list"> 
                                     <div class="schedule-item"><time>10:05~10:25</time><div data-lang-key="eventD2A1">放送部企画</div></div>
                                     <div class="schedule-item"><time>11:35~14:00</time><div data-lang-key="eventD2A2">バンド</div></div>
+                                    <!--2日目講堂イベント-->
                                 </div>
                             </div>
                         </div>
@@ -133,7 +137,7 @@
                 <button data-filter="club" data-lang-key="filterClub">部活・委員会</button>
             </div>
             <div id="booth-grid" class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3"></div>
-            <div class="cta-container">
+            <div class="cta-container"><!--探求ポスターへのリンク GoogleサイトやDriveのリンク貰って、aタグのhrefを張り替えてください-->
                 <a href="https://sites.google.com/yamagatahigashi.jp/r8-yamatotankyu-chukan/ホーム" target="_blank" rel="noopener noreferrer" class="cta-button">
                     <!-- Search Icon SVG --><svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                     <span data-lang-key="researchPostersButton">本校2年生の探究ポスターはこちら</span>
@@ -157,11 +161,11 @@
                     <button data-map-target="map-3f" data-lang-key="mapTab3F">3F</button>
                     <button data-map-target="map-gym" data-lang-key="mapTabGym">体育館</button>
                 </div>
-                <div id="map-images">
-                    <img id="map-1f" class="map-image" src="./山東祭校内マップ1F.svg" alt="1階 校内マップ" width="1000" height="600" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+1F+Error';">
-                    <img id="map-2f" class="map-image hidden" src="./山東祭校内マップ2F.svg" alt="2階 校内マップ" width="1000" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+2F+Error';">
-                    <img id="map-3f" class="map-image hidden" src="./山東祭校内マップ3F.svg" alt="3階 校内マップ" width="1000" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+3F+Error';">
-                    <img id="map-gym" class="map-image hidden" src="./山東祭校内マップ体育館.svg" alt="体育館マップ" width="1000" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+Gym+Error';">
+                <div id="map-images"> <!--MAPの画像ですが、ここのリンクを変えたうえで、JSの方のupdateMapImages関数の方も変えてください-->
+                    <img id="map-1f" class="map-image" src="./山東祭校内マップ1F.png" alt="1階 校内マップ" width="1000" height="600" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+1F+Error';">
+                    <img id="map-2f" class="map-image hidden" src="./山東祭校内マップ2F.png" alt="2階 校内マップ" width="1000" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+2F+Error';">
+                    <img id="map-3f" class="map-image hidden" src="./山東祭校内マップ3F.png" alt="3階 校内マップ" width="1000" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+3F+Error';">
+                    <img id="map-gym" class="map-image hidden" src="./山東祭校内マップ体育館.png" alt="体育館マップ" width="1000" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1a1a3b/d1bfff?text=Map+Gym+Error';">
                 </div>
                 <p class="map-desc" data-lang-key="mapDesc">マップをクリックまたはタップで拡大表示します。</p>
             </div>
@@ -201,4 +205,3 @@
     <script src="./script.js" defer></script>
 </body>
 </html>
-
